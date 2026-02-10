@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>A Tiny Question 🧁</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #d9f3ff);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 50px 40px;
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      text-align: center;
+      position: relative;
+      max-width: 450px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      z-index: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 70px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      font-family: 'Fredoka', cursive;
+      font-size: 44px;
+      color: #ff5f9e;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 35px;
+    }
+
+    .buttons { position: relative; height: 160px; }
+    button {
+      padding: 14px 36px;
+      font-size: 18px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: 'Fredoka', sans-serif;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      position: absolute;
+    }
+
+    #yes {
+      background: linear-gradient(135deg, #ff8fcf, #ff5f9e);
+      color: white;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 0;
+    }
+    #yes:hover {
+      transform: translateX(-50%) scale(1.2) rotate(-2deg);
+      box-shadow: 0 18px 30px rgba(255,95,158,0.5);
+    }
+
+    #no {
+      background: linear-gradient(135deg, #b8c6cc, #dbe9f4);
+      color: #333;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    #plea {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 16px;
+      color: #ff4f81;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      font-weight: bold;
+      z-index: 2;
+    }
+
+    /* Floating emoji animation */
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.5); opacity: 0; }
+      15% { opacity: 1; scale: 1; }
+      100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+    }
+
+    .float {
+      position: absolute;
+      pointer-events: none;
+      animation: floatUp 6s linear forwards;
+    }
+
+    /* Celebrate animation */
+    @keyframes popBounce {
+      0% { transform: scale(0.3) rotate(-6deg); opacity: 0; }
+      60% { transform: scale(1.2) rotate(3deg); opacity: 1; }
+      80% { transform: scale(0.95) rotate(-2deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+
+    @keyframes softGlow {
+      0%,100% { text-shadow: 0 0 10px rgba(255,95,158,0.4); }
+      50% { text-shadow: 0 0 25px rgba(255,95,158,0.9); }
+    }
+
+    .celebrate {
+      animation: popBounce 0.9s ease-out, softGlow 1.8s ease-in-out infinite;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="card">
+    <h1>Just a tiny question</h1>
+    <p>Would you lovingly donate your salary to me? 🧁💸</p>
+
+    <div class="buttons">
+      <button id="yes" onclick="sayYes()">YES 🥰</button>
+      <button id="no">NO 😒</button>
+    </div>
+
+    <div id="plea">Click on YES 🥰</div>
+  </div>
+
+  <script>
+    const emojis = ["🧸","✨","🌸","🍓"];
+    const noButton = document.getElementById("no");
+    const pleaText = document.getElementById("plea");
+
+    // Floating emojis continuously
+    setInterval(() => {
+      const e = document.createElement("div");
+      e.className = "float";
+      e.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      e.style.left = Math.random() * 100 + "vw";
+      e.style.bottom = "-20px";
+      e.style.fontSize = 18 + Math.random() * 16 + "px";
+      e.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.body.appendChild(e);
+      e.addEventListener('animationend', () => e.remove());
+    }, 400);
+
+    // Make No button run away
+    noButton.addEventListener("mouseenter", () => {
+      pleaText.style.opacity = 1;
+
+      // Move button randomly
+      const x = Math.random() * 300 - 150; // horizontal
+      const y = Math.random() * 100 - 50;  // vertical
+      noButton.style.transform = `translateX(${x}px) translateY(${y}px)`;
+    });
+
+    noButton.addEventListener("mouseleave", () => {
+      pleaText.style.opacity = 0;
+    });
+
+    function sayYes() {
+      document.getElementById("card").innerHTML = `
+        <h1 class="celebrate">Best Decision Ever ✨</h1>
+        <p>You are now my favorite human forever 🧸💸</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
