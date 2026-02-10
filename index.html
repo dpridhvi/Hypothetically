@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>A Tiny Question 🧁</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Just a Tiny Question 🧁</title>
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
@@ -51,6 +52,7 @@
     }
 
     .buttons { position: relative; height: 160px; }
+
     button {
       padding: 14px 36px;
       font-size: 18px;
@@ -61,6 +63,7 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease;
       box-shadow: 0 10px 20px rgba(0,0,0,0.15);
       position: absolute;
+      touch-action: manipulation; /* prevent zoom on mobile */
     }
 
     #yes {
@@ -127,9 +130,17 @@
       animation: popBounce 0.9s ease-out, softGlow 1.8s ease-in-out infinite;
     }
 
+    /* --- Mobile Responsive --- */
+    @media (max-width: 480px) {
+      .card { padding: 30px 20px; max-width: 90%; }
+      h1 { font-size: 32px; }
+      p { font-size: 16px; }
+      .buttons { height: 120px; }
+      button { font-size: 16px; padding: 12px 28px; }
+      #no { top: 70px; }
+    }
   </style>
 </head>
-
 <body>
 
   <div class="card" id="card">
@@ -162,19 +173,18 @@
       e.addEventListener('animationend', () => e.remove());
     }, 400);
 
-    // Make No button run away
-    noButton.addEventListener("mouseenter", () => {
+    // Move NO button randomly (desktop + mobile)
+    function moveNoButton() {
       pleaText.style.opacity = 1;
-
-      // Move button randomly
-      const x = Math.random() * 300 - 150; // horizontal
-      const y = Math.random() * 100 - 50;  // vertical
+      const x = Math.random() * 200 - 100; // smaller range
+      const y = Math.random() * 80 - 40;
       noButton.style.transform = `translateX(${x}px) translateY(${y}px)`;
-    });
+    }
 
-    noButton.addEventListener("mouseleave", () => {
-      pleaText.style.opacity = 0;
-    });
+    noButton.addEventListener("mouseenter", moveNoButton);
+    noButton.addEventListener("mouseleave", () => pleaText.style.opacity = 0);
+    noButton.addEventListener("touchstart", moveNoButton);
+    noButton.addEventListener("touchend", () => pleaText.style.opacity = 0);
 
     function sayYes() {
       document.getElementById("card").innerHTML = `
